@@ -14,10 +14,10 @@ This means upgrading from 3.X to 4.0 should be relatively painless, while 4.X to
 
 Upgrading from 3.X to 4.0 will require code changes in the following cases:
 
-  * You are instantiating the `Nylas::API` class directly.
-  * You are using our delta streaming API.
+  * You are instantiating the `Nylas::API` class directly. Upgrade steps are under [To Change Your Nylas::API.new calls](#to-change-your-nylasapinew-calls).
+  * You are using our delta streaming API. Upgrade steps are under [To Keep Using The Streaming API](#to-keep-using-the-streaming-api)
 
-### To change your `Nylas::API.new` calls
+### To Change Your `Nylas::API.new` Calls
 There are two options: 
 1. Update your calls to `Nylas::API.new` to use the new keyword arguments instead of positional arguments
 2. Replace your calls to `Nylas::API.new` to `Nylas::API.deprecated_new`. 
