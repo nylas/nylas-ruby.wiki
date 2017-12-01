@@ -12,13 +12,45 @@ In doing so, version 4.0 will keep as much backwards compatibility as possible w
 
 This means upgrading from 3.X to 4.0 should be relatively painless, while 4.X to 5.0 will require more significant code changes you can make over a longer period of time.
 
-Upgrading from 3.X to 4.0 may require code changes in the following cases:
+Upgrading from 3.X to 4.0 will require code changes in the following cases:
 
+  * You are instantiating the `Nylas::API` class directly.
   * You are using our delta streaming API.
-  * (More to be found)... Sorry
 
+### To change your `Nylas::API.new` calls
+There are two options: 
+1. Update your calls to `Nylas::API.new` to use the new keyword arguments instead of positional arguments
+2. Replace your calls to `Nylas::API.new` to `Nylas::API.deprecated_new`. 
 
-### Keeping the Streaming API
+In the first case, you'll want to map the positional arguments to the following keyword args:
+* First Arg is now `app_id`
+* Second arg is now `app_secret`
+* Third arg is now `access_token`
+* Fourth arg is now `api_server`
+* Fifth arg is now `service_domain`
+
+Here's an example of changing from the deprecated `new` syntax to the modern `new` syntax with keyword arguments:
+```
+# Old
+Nylas::API.new("your_app_id", "your_app_secret", "your_users_access_token", "https://your-hosted-nylas.example.com", "your-hosted-nylas.example.com')
+
+# New! Modern! Keywords!
+Nylas::API.new(app_id: "your_app_id", app_secret: "your_app_secret", access_token: "your_users_access_token", api_server: "https://your-hosted-nylas.example.com", service_domain: "your-hosted-nylas.examples.com")
+```
+
+For those of you who are hesitant to embrace the deliciousness that is Keyword args, we've also provided the ability to replace all your existing calls to `new` with calls to `deprecated_new`. Yes, this still requires a change on your part; but it should be much smaller and require a find/replace transformation which is very safe from a risk of transformation perspective, whereas shifting arguments is a slightly higher risk.
+
+Example:
+
+```
+# Old
+Nylas::API.new("your_app_id", "your_app_secret", "your_users_access_token", "https://your-hosted-nylas.example.com", "your-hosted-nylas.example.com')
+
+# New
+Nylas::API.deprecated_new("your_app_id", "your_app_secret", "your_users_access_token", "https://your-hosted-nylas.example.com", "your-hosted-nylas.example.com')
+```
+
+### To Keep Using the Streaming API
 The Delta Streams API is super useful for a number of our users; however we have chosen to split it into it's own package. See https://github.com/nylas/nylas-ruby/pull/151/ for more details. To continue using the Delta Stream API, change your Gemfile to use `nylas-streaming` instead of `nylas`. 
 
 #### But Why?
