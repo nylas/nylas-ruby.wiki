@@ -32,10 +32,16 @@ In the first case, you'll want to map the positional arguments to the following 
 Here's an example of changing from the deprecated `new` syntax to the modern `new` syntax with keyword arguments:
 ```
 # Old
-Nylas::API.new("your_app_id", "your_app_secret", "your_users_access_token", "https://your-hosted-nylas.example.com", "your-hosted-nylas.example.com')
+Nylas::API.new("your_app_id", "your_app_secret", 
+               "your_users_access_token", 
+               "https://your-hosted-nylas.example.com",
+               "your-hosted-nylas.example.com')
 
 # New! Modern! Keywords!
-Nylas::API.new(app_id: "your_app_id", app_secret: "your_app_secret", access_token: "your_users_access_token", api_server: "https://your-hosted-nylas.example.com", service_domain: "your-hosted-nylas.examples.com")
+Nylas::API.new(app_id: "your_app_id", app_secret: "your_app_secret", 
+               access_token: "your_users_access_token", 
+               api_server: "https://your-hosted-nylas.example.com", 
+               service_domain: "your-hosted-nylas.examples.com")
 ```
 
 For those of you who are hesitant to embrace the deliciousness that is Keyword args, we've also provided the ability to replace all your existing calls to `new` with calls to `deprecated_new`. Yes, this still requires a change on your part; but it should be much smaller and require a find/replace transformation which is very safe from a risk of transformation perspective, whereas shifting arguments is a slightly higher risk.
@@ -44,11 +50,18 @@ Example:
 
 ```
 # Old
-Nylas::API.new("your_app_id", "your_app_secret", "your_users_access_token", "https://your-hosted-nylas.example.com", "your-hosted-nylas.example.com')
+Nylas::API.new("your_app_id", "your_app_secret", 
+               "your_users_access_token", "https://your-hosted-nylas.example.com",
+               "your-hosted-nylas.example.com')
 
 # New
-Nylas::API.deprecated_new("your_app_id", "your_app_secret", "your_users_access_token", "https://your-hosted-nylas.example.com", "your-hosted-nylas.example.com')
+Nylas::API.deprecated_new("your_app_id", "your_app_secret", 
+                          "your_users_access_token", 
+                          "https://your-hosted-nylas.example.com",
+                          "your-hosted-nylas.example.com')
 ```
+#### But Why?
+Keyword arguments make life easier for most programmers because they allow us to use names to reference what we're passing into methods and functions. Ruby introduced them in Ruby 2.0, with full support in 2.1. While they are slightly more verbose, it's strongly preferred that methods which take more than 1 argument to keyword arguments for secondary arguments and/or any optional arguments. See [This thoughtbot post on keyword args for more context](https://robots.thoughtbot.com/ruby-2-keyword-arguments).
 
 ### To Keep Using the Streaming API
 The Delta Streams API is super useful for a number of our users; however we have chosen to split it into it's own package. See https://github.com/nylas/nylas-ruby/pull/151/ for more details. To continue using the Delta Stream API, change your Gemfile to use `nylas-streaming` instead of `nylas`. 
